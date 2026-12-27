@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+coverage
+data
+.git
+.gitignore
+.aistudio
+.env
+.env.*
+*.log
+.DS_Store
+README*.md
+DESIGN.md
+PRODUCT.md
+Dockerfile
+.dockerignore
