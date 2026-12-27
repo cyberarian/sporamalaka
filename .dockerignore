@@ -1,8 +1,8 @@
 node_modules
-dist
-build
+/dist
+/build
 coverage
-data
+/data
 .git
 .gitignore
 .aistudio
