@@ -14,6 +14,14 @@ import type {
   StrainCluster,
   TimelineMilestone,
 } from '../src/data/reformasiArchive.ts';
+import { TAN_MALAKA_BOOKS } from '../src/data/tanMalakaBooks.ts';
+import type {
+  BookCategory,
+  BookCoverKind,
+  BookLanguage,
+  BookRecord,
+  BookScope,
+} from '../src/data/tanMalakaBooks.ts';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_PATH = path.join(DATA_DIR, 'spora98.sqlite');
@@ -187,14 +195,42 @@ export function getDb(): DatabaseSync {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
+    CREATE TABLE IF NOT EXISTS books (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      subtitle TEXT,
+      author TEXT NOT NULL,
+      editor_translator TEXT,
+      publisher TEXT NOT NULL,
+      city TEXT NOT NULL,
+      country TEXT NOT NULL,
+      scope TEXT NOT NULL DEFAULT 'local',
+      category TEXT NOT NULL DEFAULT 'scholarship',
+      language TEXT NOT NULL DEFAULT 'id',
+      year INTEGER,
+      isbn TEXT,
+      edition_note TEXT,
+      volumes TEXT,
+      cover_path TEXT,
+      cover_kind TEXT NOT NULL DEFAULT 'editorial-plate',
+      cluster_id TEXT,
+      source_url TEXT,
+      description TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
     CREATE INDEX IF NOT EXISTS idx_plates_cluster_id ON plates(cluster_id);
     CREATE INDEX IF NOT EXISTS idx_plates_year ON plates(year);
+    CREATE INDEX IF NOT EXISTS idx_books_scope ON books(scope);
+    CREATE INDEX IF NOT EXISTS idx_books_year ON books(year);
     CREATE INDEX IF NOT EXISTS idx_sessions_expires ON admin_sessions(expires_at);
   `);
 
   ensurePlateSchemaMigrations(db);
   seedIfEmpty(db);
   seedSettingsIfEmpty(db);
+  seedBooksIfEmpty(db);
   dbInstance = db;
   upgradeDefaultShowcaseIfUnmodified(db);
   reconcileStarterClusterCountsFromPlates(db);
@@ -1272,4 +1308,241 @@ export function getArchiveSummaryFromDb() {
     spanEnd: profile.spanEnd,
     sourceCredit: profile.sourceCreditEn,
   };
+}
+
+interface BookRow {
+  id: string;
+  title: string;
+  subtitle: string | null;
+  author: string;
+  editor_translator: string | null;
+  publisher: string;
+  city: string;
+  country: string;
+  scope: string;
+  category: string;
+  language: string;
+  year: number | null;
+  isbn: string | null;
+  edition_note: string | null;
+  volumes: string | null;
+  cover_path: string | null;
+  cover_kind: string;
+  cluster_id: string | null;
+  source_url: string | null;
+  description: string;
+}
+
+export interface BookInput {
+  id?: string;
+  title: string;
+  subtitle?: string;
+  author: string;
+  editorTranslator?: string;
+  publisher: string;
+  city: string;
+  country: string;
+  scope: BookScope;
+  category: BookCategory;
+  language: BookLanguage;
+  year: number | null;
+  isbn?: string;
+  editionNote?: string;
+  volumes?: string;
+  coverPath?: string;
+  coverKind: BookCoverKind;
+  clusterId?: string;
+  sourceUrl?: string;
+  description: string;
+}
+
+function rowToBook(row: BookRow): BookRecord {
+  const scope: BookScope = row.scope === 'foreign' ? 'foreign' : 'local';
+  const category: BookCategory =
+    row.category === 'primary-work' || row.category === 'biography'
+      ? row.category
+      : 'scholarship';
+  const language: BookLanguage =
+    row.language === 'en' || row.language === 'nl' || row.language === 'multi'
+      ? row.language
+      : 'id';
+  const coverKind: BookCoverKind =
+    row.cover_kind === 'archival-scan' || row.cover_kind === 'uploaded'
+      ? row.cover_kind
+      : 'editorial-plate';
+
+  return {
+    id: row.id,
+    title: row.title,
+    subtitle: row.subtitle ?? undefined,
+    author: row.author,
+    editorTranslator: row.editor_translator ?? undefined,
+    publisher: row.publisher,
+    city: row.city,
+    country: row.country,
+    scope,
+    category,
+    language,
+    year: row.year,
+    isbn: row.isbn ?? undefined,
+    editionNote: row.edition_note ?? undefined,
+    volumes: row.volumes ?? undefined,
+    coverPath: row.cover_path ?? undefined,
+    coverKind,
+    clusterId: row.cluster_id ?? undefined,
+    sourceUrl: row.source_url ?? undefined,
+    description: row.description,
+  };
+}
+
+function seedBooksIfEmpty(db: DatabaseSync): void {
+  const countRow = db.prepare('SELECT COUNT(*) AS cnt FROM books').get() as { cnt: number };
+  if (countRow.cnt > 0) return;
+
+  const insert = db.prepare(`
+    INSERT INTO books (
+      id, title, subtitle, author, editor_translator, publisher, city, country,
+      scope, category, language, year, isbn, edition_note, volumes,
+      cover_path, cover_kind, cluster_id, source_url, description
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  db.exec('BEGIN');
+  try {
+    for (const b of TAN_MALAKA_BOOKS) {
+      insert.run(
+        b.id,
+        b.title,
+        b.subtitle ?? null,
+        b.author,
+        b.editorTranslator ?? null,
+        b.publisher,
+        b.city,
+        b.country,
+        b.scope,
+        b.category,
+        b.language,
+        b.year,
+        b.isbn ?? null,
+        b.editionNote ?? null,
+        b.volumes ?? null,
+        b.coverPath ?? null,
+        b.coverKind,
+        b.clusterId ?? null,
+        b.sourceUrl ?? null,
+        b.description
+      );
+    }
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
+}
+
+export function listBooks(): BookRecord[] {
+  const db = getDb();
+  const rows = db
+    .prepare('SELECT * FROM books ORDER BY COALESCE(year, 9999) ASC, title COLLATE NOCASE ASC')
+    .all() as unknown as BookRow[];
+  return rows.map(rowToBook);
+}
+
+export function getBookById(id: string): BookRecord | null {
+  const db = getDb();
+  const row = db.prepare('SELECT * FROM books WHERE id = ?').get(id) as unknown as BookRow | undefined;
+  return row ? rowToBook(row) : null;
+}
+
+export function createBookRecord(input: BookInput): BookRecord {
+  const db = getDb();
+  const id = input.id || `book-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+  db.prepare(`
+    INSERT INTO books (
+      id, title, subtitle, author, editor_translator, publisher, city, country,
+      scope, category, language, year, isbn, edition_note, volumes,
+      cover_path, cover_kind, cluster_id, source_url, description
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    id,
+    input.title,
+    input.subtitle ?? null,
+    input.author,
+    input.editorTranslator ?? null,
+    input.publisher,
+    input.city,
+    input.country,
+    input.scope,
+    input.category,
+    input.language,
+    input.year,
+    input.isbn ?? null,
+    input.editionNote ?? null,
+    input.volumes ?? null,
+    input.coverPath ?? null,
+    input.coverKind,
+    input.clusterId ?? null,
+    input.sourceUrl ?? null,
+    input.description
+  );
+  return getBookById(id)!;
+}
+
+export function updateBookRecord(id: string, input: BookInput): BookRecord | null {
+  const db = getDb();
+  const existing = getBookById(id);
+  if (!existing) return null;
+
+  db.prepare(`
+    UPDATE books
+    SET title = ?,
+        subtitle = ?,
+        author = ?,
+        editor_translator = ?,
+        publisher = ?,
+        city = ?,
+        country = ?,
+        scope = ?,
+        category = ?,
+        language = ?,
+        year = ?,
+        isbn = ?,
+        edition_note = ?,
+        volumes = ?,
+        cover_path = ?,
+        cover_kind = ?,
+        cluster_id = ?,
+        source_url = ?,
+        description = ?,
+        updated_at = datetime('now')
+    WHERE id = ?
+  `).run(
+    input.title,
+    input.subtitle ?? null,
+    input.author,
+    input.editorTranslator ?? null,
+    input.publisher,
+    input.city,
+    input.country,
+    input.scope,
+    input.category,
+    input.language,
+    input.year,
+    input.isbn ?? null,
+    input.editionNote ?? null,
+    input.volumes ?? null,
+    input.coverPath ?? null,
+    input.coverKind,
+    input.clusterId ?? null,
+    input.sourceUrl ?? null,
+    input.description,
+    id
+  );
+  return getBookById(id);
+}
+
+export function deleteBookRecord(id: string): boolean {
+  const db = getDb();
+  const info = db.prepare('DELETE FROM books WHERE id = ?').run(id);
+  return Number(info.changes) > 0;
 }

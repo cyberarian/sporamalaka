@@ -1,5 +1,5 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { Mail, X } from 'lucide-react';
 import type { ArchiveProfile } from '../data/reformasiArchive';
 import type { ArchiveSummaryData } from '../services/archiveApi';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -156,6 +156,20 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 </dt>
                 <dd className="mt-1 text-[#d4d1c8]">
                   {t.about.buildBody(profile.curatorName)}
+                </dd>
+              </div>
+              <div className="sm:col-span-2 pt-2 border-t border-white/10">
+                <dt className="font-mono text-xs text-[#9b98a1]">
+                  {locale === 'id' ? 'Kontak' : 'Contact'}
+                </dt>
+                <dd className="mt-1.5">
+                  <a
+                    href="mailto:adnuri.mohamidi@gmail.com"
+                    className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-[#f87171] hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    adnuri.mohamidi@gmail.com
+                  </a>
                 </dd>
               </div>
               <div className="sm:col-span-2 pt-2">

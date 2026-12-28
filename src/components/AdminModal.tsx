@@ -68,6 +68,8 @@ import { getLocalizedPlate } from '../i18n/plateLocalization';
 import { getLocalizedClusterField, type TranslationDictionary } from '../i18n/translations';
 import { NativeDialog } from './NativeDialog';
 import { PlateVisual } from './ProceduralPlateArtwork';
+import { AdminBooksPanel } from './AdminBooksPanel';
+import type { BookRecord } from '../data/tanMalakaBooks';
 
 const DEFAULT_CLUSTER_MAP = new Map(STRAIN_CLUSTERS.map((c) => [c.id, c]));
 const DEFAULT_PLATE_MAP = new Map(ARCHIVE_PLATES.map((p) => [p.id, p]));
@@ -88,6 +90,9 @@ interface AdminModalProps {
     summary: ArchiveSummaryData;
     profile?: ArchiveProfile;
   }) => void;
+  books: BookRecord[];
+  onBooksChanged: (nextBooks: BookRecord[]) => void;
+  initialTab?: 'plates' | 'clusters' | 'books' | 'settings';
 }
 
 const AVIF_PRESET_IMAGES = (() => {
@@ -202,6 +207,9 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   adminUser,
   onAuthChange,
   onArchiveMutated,
+  books,
+  onBooksChanged,
+  initialTab,
 }) => {
   const { locale, t } = useLanguage();
   const [authStatus, setAuthStatus] = useState<AdminStatusResponse | null>(null);
@@ -215,7 +223,13 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   const [confirmPassword, setConfirmPassword] = useState('');
 
   // Admin workspace tabs & feedback
-  const [activeTab, setActiveTab] = useState<'plates' | 'clusters' | 'settings'>('plates');
+  const [activeTab, setActiveTab] = useState<'plates' | 'clusters' | 'books' | 'settings'>('plates');
+
+  useEffect(() => {
+    if (open && initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [open, initialTab]);
   const [plateSearch, setPlateSearch] = useState('');
   const [filterCluster, setFilterCluster] = useState('all');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -1034,7 +1048,12 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 role="tablist"
                 aria-label={t.admin.sectionsAria}
                 onKeyDown={(e) => {
-                  const tabs: Array<'plates' | 'clusters' | 'settings'> = ['plates', 'clusters', 'settings'];
+                  const tabs: Array<'plates' | 'clusters' | 'books' | 'settings'> = [
+                    'plates',
+                    'clusters',
+                    'books',
+                    'settings',
+                  ];
                   const idx = tabs.indexOf(activeTab);
                   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
                     e.preventDefault();
@@ -1087,6 +1106,26 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                   }`}
                 >
                   {t.admin.clustersTab(clusters.length)}
+                </button>
+                <button
+                  id="admin-tab-books"
+                  type="button"
+                  role="tab"
+                  tabIndex={activeTab === 'books' ? 0 : -1}
+                  aria-selected={activeTab === 'books'}
+                  aria-controls="admin-panel-books"
+                  onClick={() => {
+                    setActiveTab('books');
+                    setEditingPlateId(null);
+                    setErrorMessage(null);
+                  }}
+                  className={`min-h-[40px] px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    activeTab === 'books'
+                      ? 'bg-[#dc2626] text-white'
+                      : 'text-[#d4d1c8] hover:text-white'
+                  }`}
+                >
+                  {locale === 'id' ? `Buku (${books.length})` : `Books (${books.length})`}
                 </button>
                 <button
                   id="admin-tab-settings"
@@ -2471,7 +2510,26 @@ export const AdminModal: React.FC<AdminModalProps> = ({
               </div>
             )}
 
-            {/* Tab 3: Archive Profile, Timeline Settings & Collection Portability */}
+            {/* Tab 3: Books & Cover Image Asset Management */}
+            {activeTab === 'books' && adminToken && (
+              <div
+                id="admin-panel-books"
+                role="tabpanel"
+                aria-labelledby="admin-tab-books"
+                className="flex-1 overflow-y-auto archival-scroll p-4 sm:p-6"
+              >
+                <AdminBooksPanel
+                  token={adminToken}
+                  books={books}
+                  clusters={clusters}
+                  onBooksChanged={onBooksChanged}
+                  onStatusMessage={setStatusMessage}
+                  onErrorMessage={setErrorMessage}
+                />
+              </div>
+            )}
+
+            {/* Tab 4: Archive Profile, Timeline Settings & Collection Portability */}
             {activeTab === 'settings' && (
               <div
                 id="admin-panel-settings"

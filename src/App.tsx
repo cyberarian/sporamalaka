@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  BookMarked,
   Calendar as CalendarIcon,
   Info,
   Library,
+  ScrollText,
   Share2,
   Shield,
 } from 'lucide-react';
 import { AboutModal } from './components/AboutModal';
 import { AdminModal } from './components/AdminModal';
 import { ArchiveIndexModal } from './components/ArchiveIndexModal';
+import { BooksLibraryModal } from './components/BooksLibraryModal';
 import { BottomDock } from './components/BottomDock';
 import { CalendarModal, CalendarSelectionFocus } from './components/CalendarModal';
 import { ClusterDrawer } from './components/ClusterDrawer';
+import { GapYearsModal } from './components/GapYearsModal';
 import { JourneyMapModal } from './components/JourneyMapModal';
 import { KnowledgeGraphModal } from './components/KnowledgeGraphModal';
 import { PlateLightbox } from './components/PlateLightbox';
@@ -27,7 +31,8 @@ import {
   STRAIN_CLUSTERS,
   StrainCluster,
 } from './data/reformasiArchive';
-import { ArchiveSummaryData, fetchArchive } from './services/archiveApi';
+import { ArchiveSummaryData, fetchArchive, fetchBooks } from './services/archiveApi';
+import { BookRecord, TAN_MALAKA_BOOKS } from './data/tanMalakaBooks';
 import { useLanguage } from './i18n/LanguageContext';
 import { getLocalizedClusterField } from './i18n/translations';
 
@@ -53,7 +58,6 @@ export default function App() {
     }
   });
   const [activeYear, setActiveYear] = useState<number>(DEFAULT_ARCHIVE_PROFILE.defaultYear);
-  const [isPlayingTimeline, setIsPlayingTimeline] = useState<boolean>(false);
   const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
   const [activePlate, setActivePlate] = useState<ArchivePlate | null>(null);
   const [indexOpen, setIndexOpen] = useState<boolean>(false);
@@ -63,7 +67,13 @@ export default function App() {
   const [graphOpen, setGraphOpen] = useState<boolean>(false);
   const [graphFocusNodeId, setGraphFocusNodeId] = useState<string | null>(null);
   const [aboutOpen, setAboutOpen] = useState<boolean>(false);
+  const [dossierOpen, setDossierOpen] = useState<boolean>(false);
+  const [booksOpen, setBooksOpen] = useState<boolean>(false);
+  const [books, setBooks] = useState<BookRecord[]>(TAN_MALAKA_BOOKS);
   const [adminOpen, setAdminOpen] = useState<boolean>(false);
+  const [adminInitialTab, setAdminInitialTab] = useState<
+    'plates' | 'clusters' | 'books' | 'settings' | undefined
+  >(undefined);
   const [showLabels, setShowLabels] = useState<boolean>(true);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 640 : false
@@ -91,6 +101,15 @@ export default function App() {
       .catch(() => {
         // Fallback smoothly to initial seeded dataset if backend is still starting
       });
+    fetchBooks()
+      .then((nextBooks) => {
+        if (!cancelled && Array.isArray(nextBooks) && nextBooks.length > 0) {
+          setBooks(nextBooks);
+        }
+      })
+      .catch(() => {
+        // Fallback to seeded books catalog
+      });
     return () => {
       cancelled = true;
     };
@@ -106,17 +125,6 @@ export default function App() {
     ? clusters.find((c) => c.id === selectedClusterId) ?? null
     : null;
 
-  // Timeline playback sweep across dynamic spanStart -> spanEnd
-  useEffect(() => {
-    if (!isPlayingTimeline) return;
-    const timer = window.setInterval(() => {
-      setActiveYear((prev) =>
-        prev >= summary.spanEnd ? summary.spanStart : prev + 1
-      );
-    }, 650);
-    return () => window.clearInterval(timer);
-  }, [isPlayingTimeline, summary.spanEnd, summary.spanStart]);
-
   // Global keyboard shortcuts: H toggles bottom dock, Escape closes active modal/drawer
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -131,7 +139,15 @@ export default function App() {
       }
 
       const modalOpen = Boolean(
-        activePlate || adminOpen || aboutOpen || indexOpen || mapOpen || calendarOpen || graphOpen
+        activePlate ||
+          adminOpen ||
+          aboutOpen ||
+          dossierOpen ||
+          booksOpen ||
+          indexOpen ||
+          mapOpen ||
+          calendarOpen ||
+          graphOpen
       );
       if (modalOpen) return;
 
@@ -143,7 +159,18 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activePlate, adminOpen, aboutOpen, indexOpen, mapOpen, calendarOpen, graphOpen, selectedClusterId]);
+  }, [
+    activePlate,
+    adminOpen,
+    aboutOpen,
+    dossierOpen,
+    booksOpen,
+    indexOpen,
+    mapOpen,
+    calendarOpen,
+    graphOpen,
+    selectedClusterId,
+  ]);
 
   const handleResetCamera = useCallback(() => {
     setSelectedClusterId(null);
@@ -280,7 +307,7 @@ export default function App() {
                 onClick={() => setLocale('en')}
                 aria-pressed={locale === 'en'}
                 lang="en"
-                className={`min-h-[40px] min-w-[44px] px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] min-w-[40px] sm:min-w-[44px] px-2.5 sm:px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   locale === 'en'
                     ? 'bg-[#dc2626] text-white'
                     : 'text-[#d4d1c8] hover:text-white'
@@ -293,7 +320,7 @@ export default function App() {
                 onClick={() => setLocale('id')}
                 aria-pressed={locale === 'id'}
                 lang="id"
-                className={`min-h-[40px] min-w-[44px] px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] min-w-[40px] sm:min-w-[44px] px-2.5 sm:px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   locale === 'id'
                     ? 'bg-[#dc2626] text-white'
                     : 'text-[#d4d1c8] hover:text-white'
@@ -319,11 +346,45 @@ export default function App() {
           </p>
         </header>
 
-        {/* Top-Right Secondary Icon Navigation: Archive Index, Calendar, Graph, About, Admin */}
+        {/* Top-Right Secondary Icon Navigation: Dossier, Books, Archive Index, Calendar, Graph, About, Admin */}
         <nav
           aria-label={locale === 'id' ? 'Menu utilitas arsip' : 'Archive utility menu'}
-          className="pointer-events-auto self-start flex items-center bg-[#0c0c11]/95 border border-white/15 divide-x divide-white/12 shrink-0"
+          className="pointer-events-auto self-start flex items-center bg-[#0c0c11]/95 border border-white/15 divide-x divide-white/12 overflow-x-auto no-scrollbar max-w-full shrink-0"
         >
+          <button
+            type="button"
+            onClick={() => setDossierOpen(true)}
+            aria-label={
+              locale === 'id'
+                ? 'Dossier — Tahun-Tahun Kosong & Narasi Panjang'
+                : 'Dossier — Gap Years & Long Narratives'
+            }
+            title={
+              locale === 'id'
+                ? 'Dossier — Tahun-Tahun Kosong & Narasi Panjang (1928–2021)'
+                : 'Dossier — Gap Years & Long Narratives (1928–2021)'
+            }
+            className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#f87171] hover:text-white hover:bg-[#1a1416] transition-colors shrink-0"
+          >
+            <ScrollText className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setBooksOpen(true)}
+            aria-label={
+              locale === 'id'
+                ? 'Pustaka Buku — Edisi Lokal & Asing'
+                : 'Books — Local & Foreign Editions'
+            }
+            title={
+              locale === 'id'
+                ? 'Pustaka Buku — Aset Sampul Lokal & Asing'
+                : 'Books — Local & Foreign Cover Library'
+            }
+            className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#d4d1c8] hover:text-white hover:bg-[#1a1a24] transition-colors shrink-0"
+          >
+            <BookMarked className="w-4 h-4" aria-hidden="true" />
+          </button>
           <button
             type="button"
             onClick={() => setIndexOpen(true)}
@@ -405,25 +466,16 @@ export default function App() {
         onSelectCluster={handleSelectCluster}
         onSelectPlate={setActivePlate}
         onJumpYear={(yr) => {
-          setIsPlayingTimeline(false);
           setActiveYear(yr);
         }}
       />
 
       {/* Unified Collapsible Primary Bottom Control Dock */}
       <BottomDock
-        profile={profile}
         layoutMode={layoutMode}
         onChangeLayoutMode={setLayoutMode}
         renderStyle={renderStyle}
         onChangeRenderStyle={handleChangeRenderStyle}
-        activeYear={activeYear}
-        onChangeYear={(yr) => {
-          setIsPlayingTimeline(false);
-          setActiveYear(yr);
-        }}
-        isPlayingTimeline={isPlayingTimeline}
-        onTogglePlayTimeline={() => setIsPlayingTimeline((p) => !p)}
         showLabels={showLabels}
         onToggleLabels={() => setShowLabels((s) => !s)}
         onOpenMap={() => setMapOpen(true)}
@@ -445,7 +497,10 @@ export default function App() {
       {/* Admin Authentication & SQLite Curation Modal */}
       <AdminModal
         open={adminOpen}
-        onClose={() => setAdminOpen(false)}
+        onClose={() => {
+          setAdminOpen(false);
+          setAdminInitialTab(undefined);
+        }}
         clusters={clusters}
         plates={plates}
         profile={profile}
@@ -454,6 +509,9 @@ export default function App() {
         adminUser={adminUser}
         onAuthChange={handleAuthChange}
         onArchiveMutated={handleArchiveMutated}
+        books={books}
+        onBooksChanged={setBooks}
+        initialTab={adminInitialTab}
       />
 
       {/* Searchable Archive Catalog Index Modal */}
@@ -508,6 +566,32 @@ export default function App() {
         onClose={() => setMapOpen(false)}
         onSelectPlate={setActivePlate}
         onSelectCluster={handleSelectCluster}
+      />
+
+      {/* Gap Years Long-Form Narrative Dossier Modal */}
+      <GapYearsModal
+        open={dossierOpen}
+        plates={plates}
+        clusters={clusters}
+        onClose={() => setDossierOpen(false)}
+        onSelectCluster={handleSelectCluster}
+        onJumpYear={(yr) => {
+          setActiveYear(yr);
+        }}
+        onOpenBooks={() => setBooksOpen(true)}
+      />
+
+      {/* Local & Foreign Books Cover Asset Library */}
+      <BooksLibraryModal
+        open={booksOpen}
+        books={books}
+        clusters={clusters}
+        onClose={() => setBooksOpen(false)}
+        onSelectCluster={handleSelectCluster}
+        onOpenAdminBooks={() => {
+          setAdminInitialTab('books');
+          setAdminOpen(true);
+        }}
       />
 
       {/* Museum Artwork Lightbox */}

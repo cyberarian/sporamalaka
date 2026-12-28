@@ -6,31 +6,17 @@ import {
   Eye,
   EyeOff,
   Globe,
-  Pause,
-  Play,
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
-import {
-  ArchiveProfile,
-  LayoutMode,
-  RenderStyle,
-  TIMELINE_MILESTONES,
-  getNearestMilestone,
-} from '../data/reformasiArchive';
+import { LayoutMode, RenderStyle } from '../data/reformasiArchive';
 import { useLanguage } from '../i18n/LanguageContext';
-import { MILESTONE_ID_LABELS } from '../i18n/translations';
 
 interface BottomDockProps {
-  profile: ArchiveProfile;
   layoutMode: LayoutMode;
   onChangeLayoutMode: (mode: LayoutMode) => void;
   renderStyle: RenderStyle;
   onChangeRenderStyle: (style: RenderStyle) => void;
-  activeYear: number;
-  onChangeYear: (year: number) => void;
-  isPlayingTimeline: boolean;
-  onTogglePlayTimeline: () => void;
   showLabels: boolean;
   onToggleLabels: () => void;
   onOpenMap: () => void;
@@ -43,15 +29,10 @@ const LAYOUT_IDS: LayoutMode[] = ['archive', 'machine', 'timeline'];
 const RENDER_STYLE_IDS: RenderStyle[] = ['spatial', 'particles'];
 
 export const BottomDock: React.FC<BottomDockProps> = ({
-  profile,
   layoutMode,
   onChangeLayoutMode,
   renderStyle,
   onChangeRenderStyle,
-  activeYear,
-  onChangeYear,
-  isPlayingTimeline,
-  onTogglePlayTimeline,
   showLabels,
   onToggleLabels,
   onOpenMap,
@@ -59,19 +40,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   collapsed,
   onToggleCollapsed,
 }) => {
-  const { locale, t } = useLanguage();
-  const milestone = getNearestMilestone(activeYear, profile.milestones);
-  const isDefaultMilestone = TIMELINE_MILESTONES.some(
-    (d) => d.year === milestone.year && d.label === milestone.label
-  );
-  const milestoneLabel =
-    locale === 'id'
-      ? milestone.labelId ||
-        (isDefaultMilestone ? MILESTONE_ID_LABELS[milestone.year]?.label : undefined) ||
-        milestone.label
-      : milestone.label;
-
-  const clampedYear = Math.min(profile.spanEnd, Math.max(profile.spanStart, activeYear));
+  const { t } = useLanguage();
 
   const handleLayoutTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const idx = LAYOUT_IDS.indexOf(layoutMode);
@@ -86,7 +55,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
   return (
     <div
-      className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] sm:bottom-4 left-1/2 z-20 -translate-x-1/2 w-[min(1440px,96vw)] pointer-events-none flex flex-col items-center"
+      className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] sm:bottom-4 left-1/2 z-20 -translate-x-1/2 w-[96vw] sm:w-fit sm:max-w-[96vw] pointer-events-none flex flex-col items-center"
       role="region"
       aria-label={t.dock.regionAria}
     >
@@ -120,9 +89,9 @@ export const BottomDock: React.FC<BottomDockProps> = ({
           collapsed ? 'hidden' : 'opacity-100 translate-y-0'
         }`}
       >
-        <div className="px-3 py-2.5 sm:px-4 sm:py-3 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="px-3 py-2.5 sm:px-3.5 sm:py-2.5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-3">
           {/* Primary Navigation: Taxonomy (Archive, Machine, Timeline), Labels, Reset, Map */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 sm:flex-wrap min-w-0 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-[11px] sm:text-xs font-mono text-[#9b98a1] whitespace-nowrap shrink-0">
                 {t.dock.taxonomy}
@@ -194,59 +163,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             </div>
           </div>
 
-          {/* Interactive Timeline Slider */}
-          <div className="flex-1 min-w-[200px] flex items-center gap-3 xl:px-4 xl:border-x xl:border-white/10">
-            <button
-              type="button"
-              onClick={onTogglePlayTimeline}
-              aria-label={
-                isPlayingTimeline ? t.dock.pauseTimelineAria : t.dock.playTimelineAria
-              }
-              aria-pressed={isPlayingTimeline}
-              disabled={profile.spanStart >= profile.spanEnd}
-              className="w-10 h-10 flex items-center justify-center border border-white/15 bg-[#14141c] text-[#f2f0eb] hover:border-[#dc2626] hover:text-white disabled:opacity-40 transition-colors shrink-0"
-            >
-              {isPlayingTimeline ? (
-                <Pause className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <Play className="w-4 h-4 translate-x-[0.5px]" aria-hidden="true" />
-              )}
-            </button>
-
-            <div className="flex-1 min-w-0">
-              <div className="flex items-baseline justify-between gap-2 mb-0.5">
-                <div className="flex items-baseline gap-2 min-w-0">
-                  <output
-                    htmlFor="spora-timeline-range"
-                    className="font-mono text-sm font-medium text-[#f2f0eb] tabular-nums shrink-0"
-                  >
-                    {clampedYear}
-                  </output>
-                  <span className="text-xs text-[#d4d1c8] truncate">
-                    {milestoneLabel}
-                  </span>
-                </div>
-                <span className="font-mono text-xs text-[#9b98a1] tabular-nums whitespace-nowrap shrink-0">
-                  {profile.spanStart}–{profile.spanEnd}
-                </span>
-              </div>
-              <input
-                id="spora-timeline-range"
-                type="range"
-                min={profile.spanStart}
-                max={profile.spanEnd}
-                step={1}
-                value={clampedYear}
-                onChange={(e) => onChangeYear(Number(e.target.value))}
-                aria-label={t.dock.persistenceYearAria}
-                aria-valuetext={`${clampedYear}: ${milestoneLabel}`}
-                className="archival-range w-full block"
-              />
-            </div>
-          </div>
-
           {/* View Modes: Spheres, Particles */}
-          <div className="flex items-center gap-2 min-w-0 shrink-0">
+          <div className="flex items-center gap-2 min-w-0 shrink-0 pt-2 border-t border-white/10 lg:pt-0 lg:border-t-0 lg:pl-3 lg:border-l lg:border-white/12">
             <span className="text-[11px] sm:text-xs font-mono text-[#9b98a1] whitespace-nowrap shrink-0">
               {t.dock.renderStyleLabel}
             </span>

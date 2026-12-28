@@ -20,23 +20,34 @@ import type { AuthenticatedRequest } from './server/auth.ts';
 import {
   UPLOADS_DIR,
   closeDb,
+  createBookRecord,
   createClusterRecord,
   createPlateRecord,
+  deleteBookRecord,
   deleteClusterRecord,
   deletePlateRecord,
   getArchiveProfile,
   getArchiveSummaryFromDb,
+  getBookById,
   getClusterById,
   getDb,
   getPlateById,
+  listBooks,
   listClusters,
   listPlates,
   replaceArchiveCollection,
   updateArchiveProfile,
+  updateBookRecord,
   updateClusterRecord,
   updatePlateRecord,
 } from './server/db.ts';
-import type { PlateInput, UpdateClusterInput } from './server/db.ts';
+import type { BookInput, PlateInput, UpdateClusterInput } from './server/db.ts';
+import type {
+  BookCategory,
+  BookCoverKind,
+  BookLanguage,
+  BookScope,
+} from './src/data/tanMalakaBooks.ts';
 import {
   ARCHIVE_PLATES,
   DEFAULT_ARCHIVE_PROFILE,
@@ -711,6 +722,162 @@ async function createServer() {
     }
     fs.unlinkSync(targetPath);
     res.json({ deleted: `/uploads/${rawFilename}`, files: listUploadedArtworkUrls() });
+  });
+
+  // --- Books & Bibliography Asset CRUD Endpoints ---
+  const ALLOWED_BOOK_SCOPES: ReadonlySet<string> = new Set(['local', 'foreign']);
+  const ALLOWED_BOOK_CATEGORIES: ReadonlySet<string> = new Set([
+    'primary-work',
+    'biography',
+    'scholarship',
+  ]);
+  const ALLOWED_BOOK_LANGUAGES: ReadonlySet<string> = new Set(['id', 'en', 'nl', 'multi']);
+  const ALLOWED_COVER_KINDS: ReadonlySet<string> = new Set([
+    'archival-scan',
+    'editorial-plate',
+    'uploaded',
+  ]);
+
+  function validateBookPayload(
+    body: Record<string, unknown>
+  ): { ok: true; data: BookInput } | { ok: false; error: string } {
+    const title = cleanText(body.title, 200);
+    if (title.length < 2) {
+      return { ok: false, error: 'Book title must be at least 2 characters.' };
+    }
+    const author = cleanText(body.author, 160);
+    if (author.length < 2) {
+      return { ok: false, error: 'Author name must be at least 2 characters.' };
+    }
+    const publisher = cleanText(body.publisher, 180) || 'Independent Publisher';
+    const city = cleanText(body.city, 120) || 'Jakarta';
+    const country = cleanText(body.country, 120) || 'Indonesia';
+    const scopeRaw = cleanText(body.scope, 20) || 'local';
+    if (!ALLOWED_BOOK_SCOPES.has(scopeRaw)) {
+      return { ok: false, error: 'Edition scope must be local or foreign.' };
+    }
+    const categoryRaw = cleanText(body.category, 30) || 'scholarship';
+    if (!ALLOWED_BOOK_CATEGORIES.has(categoryRaw)) {
+      return { ok: false, error: 'Category must be primary-work, biography, or scholarship.' };
+    }
+    const languageRaw = cleanText(body.language, 20) || 'id';
+    if (!ALLOWED_BOOK_LANGUAGES.has(languageRaw)) {
+      return { ok: false, error: 'Language must be id, en, nl, or multi.' };
+    }
+
+    let yearVal: number | null = null;
+    if (body.year !== undefined && body.year !== null && body.year !== '') {
+      const yearNum = Number(body.year);
+      if (!Number.isInteger(yearNum) || yearNum < 1850 || yearNum > 2100) {
+        return { ok: false, error: 'Publication year must be an integer between 1850 and 2100.' };
+      }
+      yearVal = yearNum;
+    }
+
+    const coverCheck = validateSafeImagePath(body.coverPath);
+    if (!coverCheck.ok) return coverCheck;
+
+    const sourceCheck = validateSafeExternalUrl(body.sourceUrl, 'Publisher / Library URL');
+    if (!sourceCheck.ok) return sourceCheck;
+
+    const requestedKind = cleanText(body.coverKind, 30);
+    let coverKind: BookCoverKind = 'editorial-plate';
+    if (ALLOWED_COVER_KINDS.has(requestedKind)) {
+      coverKind = requestedKind as BookCoverKind;
+    } else if (coverCheck.value?.startsWith('/uploads/')) {
+      coverKind = 'uploaded';
+    } else if (coverCheck.value?.includes('/tm_')) {
+      coverKind = 'archival-scan';
+    }
+
+    const clusterIdRaw = cleanText(body.clusterId, 60);
+    const clusterId = clusterIdRaw && getClusterById(clusterIdRaw) ? clusterIdRaw : undefined;
+
+    const description = cleanText(body.description, 2000);
+    if (description.length < 5) {
+      return { ok: false, error: 'Book description must be at least 5 characters.' };
+    }
+
+    return {
+      ok: true,
+      data: {
+        title,
+        subtitle: cleanText(body.subtitle, 240) || undefined,
+        author,
+        editorTranslator: cleanText(body.editorTranslator, 180) || undefined,
+        publisher,
+        city,
+        country,
+        scope: scopeRaw as BookScope,
+        category: categoryRaw as BookCategory,
+        language: languageRaw as BookLanguage,
+        year: yearVal,
+        isbn: cleanText(body.isbn, 60) || undefined,
+        editionNote: cleanText(body.editionNote, 320) || undefined,
+        volumes: cleanText(body.volumes, 80) || undefined,
+        coverPath: coverCheck.value,
+        coverKind,
+        clusterId,
+        sourceUrl: sourceCheck.value,
+        description,
+      },
+    };
+  }
+
+  app.get('/api/books', (req: Request, res: Response) => {
+    const scope = cleanText(req.query.scope, 20);
+    const category = cleanText(req.query.category, 30);
+    const q = cleanText(req.query.q, 120).toLowerCase();
+    let books = listBooks();
+    if (scope === 'local' || scope === 'foreign') {
+      books = books.filter((b) => b.scope === scope);
+    }
+    if (category === 'primary-work' || category === 'biography' || category === 'scholarship') {
+      books = books.filter((b) => b.category === category);
+    }
+    if (q) {
+      books = books.filter((b) =>
+        `${b.title} ${b.subtitle ?? ''} ${b.author} ${b.publisher} ${b.city} ${b.country} ${b.isbn ?? ''}`
+          .toLowerCase()
+          .includes(q)
+      );
+    }
+    res.json({ books });
+  });
+
+  app.post('/api/books', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+    const check = validateBookPayload((req.body ?? {}) as Record<string, unknown>);
+    if (!check.ok) {
+      res.status(400).json({ error: check.error });
+      return;
+    }
+    const created = createBookRecord(check.data);
+    res.status(201).json({ book: created, books: listBooks() });
+  });
+
+  app.put('/api/books/:id', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+    const id = cleanText(req.params.id, 80);
+    if (!id || !getBookById(id)) {
+      res.status(404).json({ error: 'Book record not found.' });
+      return;
+    }
+    const check = validateBookPayload((req.body ?? {}) as Record<string, unknown>);
+    if (!check.ok) {
+      res.status(400).json({ error: check.error });
+      return;
+    }
+    const updated = updateBookRecord(id, check.data);
+    res.json({ book: updated, books: listBooks() });
+  });
+
+  app.delete('/api/books/:id', requireAdmin, (req: AuthenticatedRequest, res: Response) => {
+    const id = cleanText(req.params.id, 80);
+    const deleted = id ? deleteBookRecord(id) : false;
+    if (!deleted) {
+      res.status(404).json({ error: 'Book record not found.' });
+      return;
+    }
+    res.json({ deletedId: id, books: listBooks() });
   });
 
   // --- Protected Admin Plate CRUD Endpoints ---

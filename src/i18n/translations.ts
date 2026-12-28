@@ -817,10 +817,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       metricSheets: 'Cataloged Works',
       metricSpan: 'Time Span',
       section3Title: '03. Credits & Navigation',
-      creatorLabel: 'Curator',
+      creatorLabel: 'Conceived & Curated by',
       buildLabel: 'Platform & Curation Engine',
       buildBody: (curatorName) =>
-        `Curated by ${curatorName} on a reusable 3D artwork archive engine with SQLite persistence, custom image uploads, offline historical cartography, and portable JSON collections.`,
+        `Conceived by ${curatorName} and built with the help of Google AI Studio on a reusable 3D archival platform with SQLite persistence, custom image uploads, offline historical cartography, and portable JSON collections.`,
       navGuideLabel: 'Navigation Guide',
       navGuideBody: (start, end) =>
         `Drag to orbit · Scroll to zoom · Click any sphere to inspect works · Open Map for the 1897–1963 exile route · Scrub years ${start}–${end} · Press H to hide controls`,
@@ -1273,10 +1273,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       metricSheets: 'Karya Terkatalog',
       metricSpan: 'Rentang Waktu',
       section3Title: '03. Kredit & Panduan',
-      creatorLabel: 'Kurator',
+      creatorLabel: 'Digagas & Dikurasi oleh',
       buildLabel: 'Platform & Mesin Kurasi',
       buildBody: (curatorName) =>
-        `Dikurasi oleh ${curatorName} pada mesin arsip karya seni 3D serbaguna dengan penyimpanan SQLite, unggah gambar langsung, kartografi sejarah luring, dan koleksi JSON portabel.`,
+        `Digagas oleh ${curatorName} dan dibangun dengan bantuan Google AI Studio pada platform arsip 3D serbaguna dengan penyimpanan SQLite, unggah gambar langsung, kartografi sejarah luring, dan koleksi JSON portabel.`,
       navGuideLabel: 'Panduan Navigasi',
       navGuideBody: (start, end) =>
         `Seret untuk mengorbit · Gulir untuk memperbesar · Klik bola mana saja untuk memeriksa karya · Buka Peta untuk rute pengasingan 1897–1963 · Geser tahun ${start}–${end} · Tekan H untuk kontrol`,

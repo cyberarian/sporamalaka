@@ -4,7 +4,7 @@
 SPORA 45 is an interactive 3D archival data visualization and reusable artwork curation platform. Its default showcase maps 1945–1950 Indonesian Independence and National Revolution posters, wall slogans, periodicals, and historical broadsides from Public Domain and CC0 collections (including Leiden University Libraries / NIOD, Nationaal Archief, Rijksmuseum, and Perpustakaan Nasional RI) across interconnected thematic clusters, while allowing curators to rebrand, upload images, or reset to a clean blank archive for any artwork collection.
 
 ## Creator & Stewardship
-- **Creator & Curator:** Adnuri Mohamidi
+- **Conceived & Curated by:** Adnuri Mohamidi (built with the help of Google AI Studio)
 - **Domain:** Archival Studies, Indonesian Independence Visual Culture, Interactive 3D Data Art
 
 ## Target Audience

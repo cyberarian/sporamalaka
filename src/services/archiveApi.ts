@@ -4,6 +4,13 @@ import type {
   ProceduralMotif,
   StrainCluster,
 } from '../data/reformasiArchive';
+import type {
+  BookCategory,
+  BookCoverKind,
+  BookLanguage,
+  BookRecord,
+  BookScope,
+} from '../data/tanMalakaBooks';
 
 export interface ArchiveSummaryData {
   clusterCount: number;
@@ -343,4 +350,76 @@ export async function exportDublinCoreBundleBlob(
   const filename = match?.[1] || defaultName;
   const blob = await res.blob();
   return { blob, filename };
+}
+
+export interface BookFormPayload {
+  title: string;
+  subtitle?: string;
+  author: string;
+  editorTranslator?: string;
+  publisher: string;
+  city: string;
+  country: string;
+  scope: BookScope;
+  category: BookCategory;
+  language: BookLanguage;
+  year: number | null;
+  isbn?: string;
+  editionNote?: string;
+  volumes?: string;
+  coverPath?: string;
+  coverKind: BookCoverKind;
+  clusterId?: string;
+  sourceUrl?: string;
+  description: string;
+}
+
+export async function fetchBooks(): Promise<BookRecord[]> {
+  const res = await fetch('/api/books');
+  const data = await parseJsonOrThrow<{ books: BookRecord[] }>(res);
+  return data.books;
+}
+
+export async function createBookApi(
+  token: string,
+  payload: BookFormPayload
+): Promise<{ book: BookRecord; books: BookRecord[] }> {
+  const res = await fetch('/api/books', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  return parseJsonOrThrow(res);
+}
+
+export async function updateBookApi(
+  token: string,
+  id: string,
+  payload: BookFormPayload
+): Promise<{ book: BookRecord; books: BookRecord[] }> {
+  const res = await fetch(`/api/books/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  return parseJsonOrThrow(res);
+}
+
+export async function deleteBookApi(
+  token: string,
+  id: string
+): Promise<{ deletedId: string; books: BookRecord[] }> {
+  const res = await fetch(`/api/books/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return parseJsonOrThrow(res);
 }

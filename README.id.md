@@ -10,7 +10,7 @@
 
 Visualisasi data arsip spasial 3D interaktif, kartografi sejarah luring, sekaligus mesin kurasi berbasis `node:sqlite` yang didedikasikan untuk **Tan Malaka** (1897–1949; gelar Pahlawan Nasional 1963). Secara bawaan, aplikasi ini diluncurkan sebagai **SPORA MALAKA**—memetakan **106 pelat arsip terverifikasi berlisensi Domain Publik, CC0, CC BY, dan CC BY-SA** (58 pindaian primer & konteks Tan Malaka + 48 karya pendamping masa Revolusi) ke dalam **8 klaster tematik** dan **Peta Perjalanan & Pengasingan 21 titik kronologis** dari Suliki, Haarlem, Deli, Semarang, Berlin, Moskow, Kanton, Manila, Singapura, Bangkok, Amoy, Shanghai, Hong Kong, Penang, Rawajati, Bayah, Solo, Madiun, hingga Selopanggung.
 
-Diciptakan dan dikurasi oleh **Adnuri Mohamidi**, dibangun melalui rekayasa perangkat lunak serta perancangan antarmuka arsip kolaboratif.
+Digagas dan dikurasi oleh **Adnuri Mohamidi** ([adnuri.mohamidi@gmail.com](mailto:adnuri.mohamidi@gmail.com)), serta dibangun dengan bantuan **Google AI Studio**.
 
 ---
 
@@ -48,16 +48,17 @@ Diciptakan dan dikurasi oleh **Adnuri Mohamidi**, dibangun melalui rekayasa pera
   - **Arsip (*Archive*):** Menyusun seri karya berdasarkan silsilah kuratorial dan provenansi.
   - **Mesin (*Machine*):** Memosisikan ulang seri menurut kemiripan visual untuk membandingkan kurasi manusia dan pengelompokan algoritma.
   - **Linimasa (*Timeline*):** Menata seri secara kronologis sepanjang rentang tahun yang Anda tentukan.
-- **Antarmuka Dwibahasa EN / ID, Kalender Publikasi & Graf Pengetahuan:**
+- **Antarmuka Dwibahasa EN / ID, Dossier, Pustaka Buku, Kalender & Graf Pengetahuan:**
   - Tombol alih bahasa instan pada tajuk untuk berpindah antara **Bahasa Inggris (`EN`)** dan **Bahasa Indonesia (`ID`)**.
-  - Penggeser linimasa interaktif, pemutaran otomatis, grafik batang persistensi dinamis di panel seri, serta filter rentang era proporsional otomatis di Indeks Arsip.
+  - Bilah ikon utilitas kanan atas memuat **Dossier** (narasi panjang dwibahasa tentang Tahun Kosong lengkap dengan sitasi sumber primer dan tingkat bukti), **Buku** (pustaka sampul buku edisi lokal & asing dengan filter, salin ISBN, dan lompat klaster), **Indeks Arsip**, **Kalender**, **Graf**, **Tentang**, dan **Admin**.
+  - Bilah kontrol bawah (*dock*) ringkas yang berfokus pada tata letak **Arsip / Mesin / Linimasa**, mode tampilan **Bola / Partikel**, serta tombol **Peta** luring (penggeser linimasa dihapus agar navigasi lebih bersih).
   - **Kalender Publikasi (`Kalender`):** Matriks interaktif Tahun × 12 Bulan yang mendukung metadata publikasi `tahun` dan `bulan` bersifat opsional—menjelajahi karya berdasarkan `Bulan + Tahun`, `Tahun saja`, `Bulan saja` (tanpa tahun), maupun karya `Tanpa tanggal`.
   - **Graf Pengetahuan (`Graf`):** Visualisasi graf interaktif (geser, perbesar, seret node) yang menautkan **Klaster Seri**, **Karya Seni**, **Seniman / Kolektif**, **Kota Asal**, dan **Periode Terbit** lengkap dengan filter lapisan, loncatan pencarian, sorotan tetangga langsung (*1-hop*), serta navigasi cepat ke pratinjau karya, adegan 3D, atau Kalender.
 - **Unggah Gambar Langsung, URL Eksternal & Kartu Referensi Katalog:**
-  - Unggah gambar karya format **AVIF, WebP, PNG, JPEG, atau GIF** (maksimal 5 MB, diverifikasi melalui tanda tangan biner berkas) langsung di panel Admin (disimpan di `data/uploads/` dan disajikan lewat `/uploads/*` dengan header cache abadi), pilih atau hapus berkas terunggah sebelumnya, atau tempel URL gambar `https://`; catatan katalog tanpa pindaian menampilkan kartu referensi tipografis bersih tanpa grafis tiruan.
+  - Unggah gambar karya atau sampul buku format **AVIF, WebP, PNG, JPEG, atau GIF** (maksimal 5 MB, diverifikasi melalui tanda tangan biner berkas) langsung di panel Admin (disimpan di `data/uploads/` dan disajikan lewat `/uploads/*` dengan header cache abadi), pilih atau hapus berkas terunggah sebelumnya, atau tempel URL gambar `https://`; catatan katalog tanpa pindaian menampilkan kartu referensi tipografis bersih tanpa grafis tiruan.
 - **Backend `node:sqlite` Bawaan & CRUD Admin Lengkap:**
-  - Menggunakan `node:sqlite` bawaan Node.js (`data/spora98.sqlite`) dengan tabel `archive_settings`, `clusters`, `plates`, `admin_credentials`, dan `admin_sessions`.
-  - Ruang kerja **Admin** terautentikasi berisi tiga tab: **Karya Seni** (tambah/sunting/hapus dengan pemilih Kalender Bulan/Tahun interaktif + pratinjau token **EDTF ISO 8601-2** pada kolom `Tahun (opsional)` & `Bulan (opsional)`, pemilih preset **URI Hak Cipta / Lisensi** standar (`PDM-1.0`, `CC0-1.0`, `CC-BY-4.0`, RightsStatements.org), **URL / Tautan Web Aset Asal** opsional, kolom inskripsi opsional, dan pratinjau unggahan langsung), **Seri** (buat/sunting/hapus klaster 3D, skala bola, jumlah karya, tahun puncak, dan tautan filamen), serta **Pengaturan & Koleksi** (identitas, tonggak linimasa beserta konteks dwibahasa, ekspor/impor JSON & OKF v0.3, ekspor **Dublin Core + Schema.org JSON-LD / RDF-XML**, arsip kosong, pulihkan pameran).
+  - Menggunakan `node:sqlite` bawaan Node.js (`data/spora98.sqlite`) dengan tabel `archive_settings`, `clusters`, `plates`, `books`, `admin_credentials`, dan `admin_sessions`.
+  - Ruang kerja **Admin** terautentikasi berisi empat tab: **Karya Seni** (tambah/sunting/hapus dengan pemilih Kalender Bulan/Tahun interaktif + pratinjau token **EDTF ISO 8601-2** pada kolom `Tahun (opsional)` & `Bulan (opsional)`, pemilih preset **URI Hak Cipta / Lisensi** standar (`PDM-1.0`, `CC0-1.0`, `CC-BY-4.0`, RightsStatements.org), **URL / Tautan Web Aset Asal** opsional, kolom inskripsi opsional, dan pratinjau unggahan langsung), **Buku** (tambah/sunting/hapus edisi buku lokal & asing beserta unggahan atau preset sampul), **Seri** (buat/sunting/hapus klaster 3D, skala bola, jumlah karya, tahun puncak, dan tautan filamen), serta **Pengaturan & Koleksi** (identitas, tonggak linimasa beserta konteks dwibahasa, ekspor/impor JSON & OKF v0.3, ekspor **Dublin Core + Schema.org JSON-LD / RDF-XML**, arsip kosong, pulihkan pameran).
 - **Standar Metadata Arsip (EDTF, URI Hak Cipta, Dublin Core & Schema.org JSON-LD):**
   - Setiap karya menyimpan `rightsUri` eksplisit yang terbaca mesin (`dcterms:rights`), menurunkan format tanggal **EDTF (`ISO 8601-2`)** kanonik dari kolom opsional `year`/`month`/`dated` (mis. `1945-08`, `1946~`, `XXXX-05`, `XXXX`), dan menyediakan endpoint **Schema.org `VisualArtwork` + `dcterms:*`** JSON-LD per karya serta ekspor koleksi **JSON-LD** dan **OAI-DC RDF/XML**.
 
@@ -161,6 +162,7 @@ Salin `.env.example` menjadi `.env` jika ingin menjalankan aplikasi secara lokal
 | `GET` | `/api/plates` | Menampilkan seluruh karya terkatalog (mendukung parameter opsional `?clusterId=<id>`) |
 | `GET` | `/api/plates/:id` | Mengambil satu entri karya berdasarkan ID |
 | `GET` | `/api/plates/:id.jsonld` | Menyajikan satu karya sebagai rekord JSON-LD **Schema.org `VisualArtwork` + Dublin Core (`dcterms:`)** beserta tanggal `EDTF` |
+| `GET` | `/api/books` | Menampilkan katalog buku terbitan lokal & asing (mendukung `?scope=`, `?category=`, `?q=`) |
 | `GET` | `/api/archive/export-dublincore` | Mengekspor seluruh katalog sebagai **Dublin Core + Schema.org JSON-LD** (`?format=jsonld`, bawaan) atau **RDF/XML** (`?format=xml`) |
 | `GET` | `/uploads/:filename` | Menyajikan berkas gambar unggahan dari `data/uploads/` dengan header cache abadi |
 
@@ -185,6 +187,9 @@ Seluruh rute pengubah data dan daftar unggahan wajib menyertakan header `Authori
 | `POST` | `/api/plates` | Membuat entri karya baru dan memperbarui jumlah karya pada klaster terkait |
 | `PUT` | `/api/plates/:id` | Memperbarui metadata, seri klaster, atau jalur gambar entri karya yang ada |
 | `DELETE` | `/api/plates/:id` | Menghapus entri karya dan menyesuaikan hitungan klaster |
+| `POST` | `/api/books` | Membuat entri buku edisi lokal atau asing baru beserta metadata aset gambar sampul |
+| `PUT` | `/api/books/:id` | Memperbarui informasi bibliografi, cakupan, ISBN, atau gambar sampul buku |
+| `DELETE` | `/api/books/:id` | Menghapus entri buku dari katalog |
 | `POST` | `/api/clusters` | Membuat klaster seri 3D baru beserta koordinat tata letak 3D dan kurva persistensi otomatis |
 | `PUT` | `/api/clusters/:id` | Memperbarui label HUD, ringkasan, jumlah karya, skala bola 3D, koneksi filamen, dan catatan taksonomi seri |
 | `DELETE` | `/api/clusters/:id` | Menghapus klaster seri (beserta karya di dalamnya dan membersihkan tautan filamen terkait) |
@@ -202,6 +207,7 @@ Dikelola di `server/db.ts` dengan `PRAGMA journal_mode = WAL` dan `PRAGMA foreig
 - **`archive_settings`:** Baris tunggal (`id = 1`) berisi judul situs, nama kurator, subjudul & atribusi dwibahasa, naskah halaman Tentang, rentang tahun (`1000–2100`), tahun fokus awal, serta daftar tonggak linimasa JSON.
 - **`clusters`:** Klaster seri karya yang menyimpan label arsip & mesin, jumlah karya, tahun puncak, koordinat tata letak 3D (`archive`, `machine`, `timeline`), kurva persistensi, radius skala, dan koneksi filamen.
 - **`plates`:** Karya individual yang terhubung melalui *foreign key* `ON DELETE CASCADE` ke `clusters(id)`, menyimpan kode katalog, judul, inskripsi dwibahasa, tahun (`1000–2100`), pencipta, medium, deskripsi, jalur gambar unggahan/eksternal, serta atribut motif dan tinta aksen.
+- **`books`:** Buku terbitan lokal dan asing tentang Tan Malaka, menyimpan metadata bibliografi (judul, penulis, penerbit, negara, tahun, bahasa, ISBN, cakupan, kategori, tautan klaster) dan jalur gambar sampul.
 - **`admin_credentials`:** Baris tunggal (`id = 1`) berisi hash `scrypt` dengan *salt* untuk autentikasi admin hasil klaim pertama kali.
 - **`admin_sessions`:** Token sesi Bearer ter-hash SHA-256 dengan pembersihan otomatis untuk sesi kedaluwarsa.
 
@@ -233,21 +239,26 @@ Dikelola di `server/db.ts` dengan `PRAGMA journal_mode = WAL` dan `PRAGMA foreig
 │   │   ├── reformasiArchive.ts        # Tipe data, profil bawaan SPORA MALAKA, 8 klaster & kerangka kosong
 │   │   ├── tanMalakaJourney.ts        # 21 titik kronologis Peta Perjalanan & Pengasingan (1897–1963)
 │   │   ├── tanMalakaPlates.ts         # 58 pindaian primer & konteks Tan Malaka terverifikasi
-│   │   └── tanMalakaCompanions.ts     # 48 pelat pendamping Revolusi 1945–1949 terkurasi
+│   │   ├── tanMalakaCompanions.ts     # 48 pelat pendamping Revolusi 1945–1949 terkurasi
+│   │   ├── gapYearsDossier.ts         # Dossier narasi panjang dwibahasa Tahun Kosong & sitasi sumber primer
+│   │   └── tanMalakaBooks.ts          # Daftar awal edisi buku lokal & asing beserta pemetaan aset sampul
 │   ├── services/
-│   │   └── archiveApi.ts              # Klien fetch bertipe (arsip, unggahan, klaster, karya, pengaturan, impor)
+│   │   └── archiveApi.ts              # Klien fetch bertipe (arsip, buku, unggahan, klaster, karya, pengaturan, impor)
 │   ├── utils/
 │   │   └── posterGenerator.ts         # Atlas tekstur karya dinamis 18×18 dengan tanda registrasi arsip
-│   ├── assets/images/                 # 106 pindaian arsip Domain Publik, CC0, CC BY & CC BY-SA terverifikasi
+│   ├── assets/images/                 # 106 pindaian arsip terverifikasi + pelat sampul buku editorial
 │   └── components/
 │       ├── SporaViewport.tsx          # Viewport 3D Three.js interaktif dengan pembaruan topologi langsung
 │       ├── JourneyMapModal.tsx        # Peta Perjalanan & Pengasingan luring d3-geo + world-atlas (<dialog>)
-│       ├── BottomDock.tsx             # Bilah kontrol bawah yang dapat dilipat (tata letak, Peta, linimasa, aksi)
+│       ├── GapYearsModal.tsx          # Modal Dossier Tahun Kosong dwibahasa dengan sitasi & lencana bukti (<dialog>)
+│       ├── BooksLibraryModal.tsx      # Modal pustaka sampul buku Lokal & Asing berfilter (<dialog>)
+│       ├── BottomDock.tsx             # Bilah kontrol bawah ringkas yang dapat dilipat (tata letak, mode tampilan, Peta)
 │       ├── ClusterDrawer.tsx          # Dosir seri, grafik batang persistensi dinamis & galeri karya
 │       ├── PlateLightbox.tsx          # Penampil karya beresolusi penuh (<dialog>)
 │       ├── ArchiveIndexModal.tsx      # Indeks katalog yang dapat dicari dengan filter era dinamis (<dialog>)
-│       ├── AboutModal.tsx             # Kolofon arsip dinamis & kredit kurator (<dialog>)
-│       ├── AdminModal.tsx             # Autentikasi admin, unggah gambar, CRUD Seri, cadangan JSON & kerangka kosong
+│       ├── AboutModal.tsx             # Kolofon arsip dinamis, kredit kurator & email kontak (<dialog>)
+│       ├── AdminModal.tsx             # Autentikasi admin, CRUD Karya/Buku/Seri, cadangan JSON/OKF & kerangka kosong
+│       ├── AdminBooksPanel.tsx        # Tab CRUD Admin untuk edisi buku lokal & asing beserta unggah sampul
 │       ├── NativeDialog.tsx           # Pembungkus HTML <dialog> asli dengan pemulihan fokus otomatis
 │       └── ProceduralPlateArtwork.tsx # Renderer gambar unggahan/URL/pindaian arsip dengan kartu referensi katalog
 ├── PRODUCT.md                         # Spesifikasi ruang lingkup produk, mode permukaan & suara editorial
@@ -294,6 +305,7 @@ Dikelola di `server/db.ts` dengan `PRAGMA journal_mode = WAL` dan `PRAGMA foreig
 
 ## Kredit & Silsilah Arsip
 
-- **Pencipta & Kurator:** Adnuri Mohamidi
-- **Pengembangan:** Diciptakan oleh Adnuri Mohamidi dengan kolaborasi rekayasa perangkat lunak, visualisasi spasial 3D, dan perancangan antarmuka arsip.
+- **Digagas & Dikurasi oleh:** Adnuri Mohamidi
+- **Kontak:** [adnuri.mohamidi@gmail.com](mailto:adnuri.mohamidi@gmail.com)
+- **Pengembangan:** Digagas oleh Adnuri Mohamidi dan dibangun dengan bantuan Google AI Studio.
 - **Sumber Koleksi Pembuka:** Nationaal Archief (`CC0 1.0`), Perpustakaan Universitas Leiden (serial NIOD, poster & foto pameran *Images of the Indonesian War of Independence*, serta `KITLV`, `PDM 1.0` / `CC BY 4.0`), Rijksmuseum Amsterdam (`PDM 1.0`), Imperial War Museum (`PDM 1.0`), Streekarchief Midden-Holland (`PDM 1.0`), Stadsarchief Deventer (`PDM 1.0`), DNPP Universitas Groningen (`PDM 1.0`), Perpustakaan Nasional RI (`PDM 1.0`), serta PICRYL / Wikimedia Commons (*Category:Posters in the Indonesian Revolution* & arsip Hindia Belanda 1945–1947).

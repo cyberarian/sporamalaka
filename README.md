@@ -10,7 +10,7 @@
 
 An interactive 3D spatial archive, offline historical cartography platform, and `node:sqlite`-backed curation engine dedicated to **Tan Malaka** (1897–1949; posthumous National Hero decree 1963). Out of the box, it launches with **SPORA MALAKA**—mapping **106 verified Public Domain, CC0, CC BY, and CC BY-SA archival plates** (58 primary Tan Malaka & context scans + 48 revolutionary companions) across **8 thematic clusters** and a **21-stop chronological Journey & Exile Map** spanning Suliki, Haarlem, Deli, Semarang, Berlin, Moscow, Canton, Manila, Singapore, Bangkok, Amoy, Shanghai, Hong Kong, Penang, Rawajati, Bayah, Solo, Madiun, and Selopanggung.
 
-Created and curated by **Adnuri Mohamidi**, built with collaborative software engineering and archival interface design.
+Conceived and curated by **Adnuri Mohamidi** ([adnuri.mohamidi@gmail.com](mailto:adnuri.mohamidi@gmail.com)), and built with the help of **Google AI Studio**.
 
 ---
 
@@ -48,16 +48,17 @@ Created and curated by **Adnuri Mohamidi**, built with collaborative software en
   - **Archive:** Organizes series by curatorial lineage and provenance.
   - **Machine:** Re-positions series by visual-embedding similarity to contrast human curation against computer-vision tagging.
   - **Timeline:** Arranges series chronologically across your configured year span.
-- **Bilingual EN / ID Interface, Publication Calendar & Knowledge Graph:**
+- **Bilingual EN / ID Interface, Dossier, Books Library, Calendar & Knowledge Graph:**
   - Instant header toggle switching UI labels, tooltips, timeline milestones, and curated descriptions between **English (`EN`)** and **Bahasa Indonesia (`ID`)**.
-  - Interactive timeline slider, play/pause sweep, dynamic persistence bar chart in the cluster drawer, and dynamic era filter buckets in the Archive Index.
+  - Top-right utility icon bar hosting **Dossier** (bilingual long-form Gap Years narrative with primary-source citations and evidence-strength indicators), **Books** (filterable Local & Foreign editions cover asset library with ISBN copy and cluster jumps), **Archive Index**, **Calendar**, **Graph**, **About**, and **Admin**.
+  - Compact shrink-wrapped bottom control dock focused on **Archive / Machine / Timeline** layouts, **Spheres / Particles** view modes, and the offline **Map** trigger (timeline slider removed for cleaner navigation).
   - **Publication Calendar (`Calendar`):** Interactive Year × 12-Month matrix supporting fully optional `year` and `month` publishing metadata—browsing works by exact `Month + Year`, `Year-Only`, recurring `Month-Only`, or `Undated` classifications.
   - **Knowledge Graph (`Graph`):** Interactive force-settled pan/zoom graph connecting **Series Clusters**, **Artworks**, **Artists / Collectives**, **Origin Cities**, and **Publish Periods** with layer toggles, search jump, 1-hop neighborhood spotlighting, and direct navigation to `PlateLightbox`, 3D clusters, or the Calendar.
 - **Direct Image Uploads, External URLs & Catalog Reference Cards:**
-  - Upload **AVIF, WebP, PNG, JPEG, or GIF** artworks (up to 5 MB, verified by binary file signatures) directly in Admin (`data/uploads/`, served from `/uploads/*` with immutable caching), pick from or delete previously uploaded files, or paste any `https://` image URL; unillustrated catalog records render a clean typographic reference card without synthetic mockup graphics.
+  - Upload **AVIF, WebP, PNG, JPEG, or GIF** artworks or book covers (up to 5 MB, verified by binary file signatures) directly in Admin (`data/uploads/`, served from `/uploads/*` with immutable caching), pick from or delete previously uploaded files, or paste any `https://` image URL; unillustrated catalog records render a clean typographic reference card without synthetic mockup graphics.
 - **Full `node:sqlite` Backend & Complete Admin CRUD:**
-  - Built-in Node.js `node:sqlite` (`data/spora98.sqlite`) storing `archive_settings`, `clusters`, `plates`, `admin_credentials`, and `admin_sessions`.
-  - Authenticated **Admin** workspace with three tabs: **Artworks** (create/edit/delete with an interactive Month/Year Calendar picker + live **EDTF ISO 8601-2** token on optional `year`/`month` publish fields, standardized **Rights / License URI** presets (`PDM-1.0`, `CC0-1.0`, `CC-BY-4.0`, RightsStatements.org), optional **Origin Asset URL / Weblink** backlinks, and live upload preview), **Series** (create/edit/delete 3D clusters, scales, work counts, peak years, and filament links), and **Settings & Collection** (branding, timeline milestones with bilingual labels & context, JSON export/import, OKF v0.3 export/import, **Dublin Core + Schema.org JSON-LD / RDF-XML** export, blank starter, showcase restore).
+  - Built-in Node.js `node:sqlite` (`data/spora98.sqlite`) storing `archive_settings`, `clusters`, `plates`, `books`, `admin_credentials`, and `admin_sessions`.
+  - Authenticated **Admin** workspace with four tabs: **Artworks** (create/edit/delete with an interactive Month/Year Calendar picker + live **EDTF ISO 8601-2** token on optional `year`/`month` publish fields, standardized **Rights / License URI** presets (`PDM-1.0`, `CC0-1.0`, `CC-BY-4.0`, RightsStatements.org), optional **Origin Asset URL / Weblink** backlinks, and live upload preview), **Books** (create/edit/delete local & foreign published editions with cover uploads or bundled cover presets), **Series** (create/edit/delete 3D clusters, scales, work counts, peak years, and filament links), and **Settings & Collection** (branding, timeline milestones with bilingual labels & context, JSON export/import, OKF v0.3 export/import, **Dublin Core + Schema.org JSON-LD / RDF-XML** export, blank starter, showcase restore).
 - **Archival Metadata Standards (EDTF, Rights URIs, Dublin Core & Schema.org JSON-LD):**
   - Every cataloged work tracks an explicit machine-readable `rightsUri` (`dcterms:rights`), derives canonical **EDTF (`ISO 8601-2`)** dates from optional `year`/`month`/`dated` flags (e.g. `1945-08`, `1946~`, `XXXX-05`, `XXXX`), and exposes live **Schema.org `VisualArtwork` + `dcterms:*`** JSON-LD records alongside collection-wide **JSON-LD** and **OAI-DC RDF/XML** exports.
 
@@ -161,6 +162,7 @@ Copy `.env.example` to `.env` if running locally with custom settings:
 | `GET` | `/api/plates` | Lists all cataloged artworks (supports optional `?clusterId=<id>`) |
 | `GET` | `/api/plates/:id` | Fetches a single artwork entry by ID |
 | `GET` | `/api/plates/:id.jsonld` | Serves a single artwork as a **Schema.org `VisualArtwork` + Dublin Core (`dcterms:`)** JSON-LD record with `EDTF` date |
+| `GET` | `/api/books` | Lists cataloged local & foreign book editions (supports `?scope=`, `?category=`, `?q=`) |
 | `GET` | `/api/archive/export-dublincore` | Exports the entire catalog as **Dublin Core + Schema.org JSON-LD** (`?format=jsonld`, default) or **RDF/XML** (`?format=xml`) |
 | `GET` | `/uploads/:filename` | Serves uploaded artwork files stored in `data/uploads/` with immutable caching headers |
 
@@ -185,6 +187,9 @@ All mutating and upload-listing routes require `Authorization: Bearer <token>`:
 | `POST` | `/api/plates` | Creates a new artwork entry and updates cluster counts |
 | `PUT` | `/api/plates/:id` | Updates an artwork entry's metadata, series assignment, or image URL |
 | `DELETE` | `/api/plates/:id` | Deletes an artwork entry and adjusts cluster counts |
+| `POST` | `/api/books` | Creates a new local or foreign book edition with cover image asset metadata |
+| `PUT` | `/api/books/:id` | Updates a book edition's bibliographic fields, scope, ISBN, or cover image |
+| `DELETE` | `/api/books/:id` | Deletes a book edition from the catalog |
 | `POST` | `/api/clusters` | Creates a new 3D series cluster with auto-computed spatial layout coordinates and persistence curve |
 | `PUT` | `/api/clusters/:id` | Updates a cluster's HUD labels, summary, work count, 3D scale, filament connections, and taxonomy note |
 | `DELETE` | `/api/clusters/:id` | Deletes a series cluster (cascading its artworks and cleaning dangling filament connections) |
@@ -202,6 +207,7 @@ Managed in `server/db.ts` with `PRAGMA journal_mode = WAL` and `PRAGMA foreign_k
 - **`archive_settings`:** Single-row (`id = 1`) site identity, curator name, bilingual subtitles & credits, About copy, year span (`1000–2100`), default focus year, and customizable timeline milestones JSON.
 - **`clusters`:** Artwork series clusters storing archival & machine labels, work counts, peak year, 3D layout coordinates (`archive`, `machine`, `timeline`), persistence curves, scale radii, and filament connections.
 - **`plates`:** Individual artworks linked via `ON DELETE CASCADE` foreign key to `clusters(id)`, storing catalog codes, titles, bilingual inscriptions, years (`1000–2100`), creators, mediums, descriptions, uploaded/external image paths, and motif/accent metadata attributes.
+- **`books`:** Local and foreign published books about Tan Malaka, storing bibliographic metadata (title, author, publisher, country, year, language, ISBN, scope, category, linked cluster) and cover image asset paths.
 - **`admin_credentials`:** Single-row (`id = 1`) salted `scrypt` hash for first-run claimed admin authentication.
 - **`admin_sessions`:** SHA-256 hashed Bearer session tokens with automatic expiry cleanup.
 
@@ -233,21 +239,26 @@ Managed in `server/db.ts` with `PRAGMA journal_mode = WAL` and `PRAGMA foreign_k
 │   │   ├── reformasiArchive.ts        # Types, default SPORA MALAKA profile, 8 clusters & blank scaffold helper
 │   │   ├── tanMalakaJourney.ts        # 21 chronological Journey & Exile Map stops (1897–1963)
 │   │   ├── tanMalakaPlates.ts         # 58 verified primary Tan Malaka & context archival scans
-│   │   └── tanMalakaCompanions.ts     # 48 curated 1945–1949 Revolutionary companion plates
+│   │   ├── tanMalakaCompanions.ts     # 48 curated 1945–1949 Revolutionary companion plates
+│   │   ├── gapYearsDossier.ts         # Bilingual Gap Years long-form narrative dossier & primary citations
+│   │   └── tanMalakaBooks.ts          # Seeded local & foreign book editions with cover asset mappings
 │   ├── services/
-│   │   └── archiveApi.ts              # Typed frontend API client (archive, uploads, clusters, plates, settings, import)
+│   │   └── archiveApi.ts              # Typed frontend API client (archive, books, uploads, clusters, plates, settings, import)
 │   ├── utils/
 │   │   └── posterGenerator.ts         # Data-driven 18×18 dynamic artwork texture atlas with letterpress blank slots
-│   ├── assets/images/                 # 106 verified Public Domain, CC0, CC BY & CC BY-SA archival scans
+│   ├── assets/images/                 # 106 verified archival scans + generated editorial book cover plates
 │   └── components/
 │       ├── SporaViewport.tsx          # Interactive 3D Three.js cluster & filament viewport with live topology updates
 │       ├── JourneyMapModal.tsx        # Offline d3-geo + world-atlas interactive Journey & Exile Map (<dialog>)
-│       ├── BottomDock.tsx             # Collapsible control dock (layout switcher, Map, timeline scrubber, actions)
+│       ├── GapYearsModal.tsx          # Bilingual Gap Years Dossier modal with citations & evidence badges (<dialog>)
+│       ├── BooksLibraryModal.tsx      # Filterable Local & Foreign Books cover library modal (<dialog>)
+│       ├── BottomDock.tsx             # Compact collapsible control dock (layout switcher, view modes, Map)
 │       ├── ClusterDrawer.tsx          # Series dossier, dynamic persistence chart & artwork gallery drawer
 │       ├── PlateLightbox.tsx          # Full-resolution artwork lightbox (<dialog>)
 │       ├── ArchiveIndexModal.tsx      # Searchable catalog index with dynamic era filter buckets (<dialog>)
-│       ├── AboutModal.tsx             # Dynamic archive colophon & curator credits (<dialog>)
-│       ├── AdminModal.tsx             # Admin auth, image uploads, Series CRUD, JSON backup & blank 8-cluster scaffold
+│       ├── AboutModal.tsx             # Dynamic archive colophon, curator credits & contact email (<dialog>)
+│       ├── AdminModal.tsx             # Admin auth, Artworks/Books/Series CRUD, JSON/OKF backup & blank scaffold
+│       ├── AdminBooksPanel.tsx        # Admin CRUD tab for local & foreign book editions and cover uploads
 │       ├── NativeDialog.tsx           # Native HTML <dialog> wrapper with focus restoration
 │       └── ProceduralPlateArtwork.tsx # Uploaded/external/archival scan image renderer with catalog reference fallback
 ├── PRODUCT.md                         # Product scope, surface modes & editorial voice spec
@@ -294,6 +305,7 @@ Managed in `server/db.ts` with `PRAGMA journal_mode = WAL` and `PRAGMA foreign_k
 
 ## Credits & Archival Lineage
 
-- **Creator & Curator:** Adnuri Mohamidi
-- **Development:** Created by Adnuri Mohamidi with collaborative software engineering, 3D spatial visualization, and archival interface design.
+- **Conceived & Curated by:** Adnuri Mohamidi
+- **Contact:** [adnuri.mohamidi@gmail.com](mailto:adnuri.mohamidi@gmail.com)
+- **Development:** Conceived by Adnuri Mohamidi and built with the help of Google AI Studio.
 - **Starter Collection Sources:** Nationaal Archief (`CC0 1.0`), Leiden University Libraries (NIOD serials, *Images of the Indonesian War of Independence* exhibition posters & `KITLV` holdings, `PDM 1.0` / `CC BY 4.0`), Rijksmuseum Amsterdam (`PDM 1.0`), Imperial War Museum (`PDM 1.0`), Streekarchief Midden-Holland (`PDM 1.0`), Stadsarchief Deventer (`PDM 1.0`), DNPP University of Groningen (`PDM 1.0`), Perpustakaan Nasional RI (`PDM 1.0`), and PICRYL / Wikimedia Commons (*Category:Posters in the Indonesian Revolution* & 1945–1947 Dutch Indies archives).
