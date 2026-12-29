@@ -751,7 +751,7 @@ export const TAN_MALAKA_PLATES: ArchivePlate[] = [
     clusterId: 'exile-alias-network',
     catalogCode: 'TM-MNL-1927',
     title: 'Tan Malaka (Elias Fuentes) at Manila Court Hearing (1927)',
-    sloganId: 'Sidang deportasi Manila di bawah nama samaran Elias Fuentes',
+    sloganId: 'Sidang deportasi di Manila dengan nama samaran Elias Fuentes',
     sloganEn: 'Manila deportation hearing under the alias Elias Fuentes',
     year: 1927,
     month: 8,

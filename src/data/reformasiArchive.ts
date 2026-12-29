@@ -122,13 +122,13 @@ export const RIGHTS_PRESETS: RightsPreset[] = [
     code: 'PDM-1.0',
     uri: 'https://creativecommons.org/publicdomain/mark/1.0/',
     labelEn: 'Public Domain Mark 1.0',
-    labelId: 'Domain Publik 1.0',
+    labelId: 'Tanda Domain Publik 1.0',
   },
   {
     code: 'CC0-1.0',
     uri: 'https://creativecommons.org/publicdomain/zero/1.0/',
     labelEn: 'CC0 1.0 Universal Public Domain Dedication',
-    labelId: 'CC0 1.0 Dedikasi Domain Publik',
+    labelId: 'Dedikasi Domain Publik Universal CC0 1.0',
   },
   {
     code: 'CC-BY-4.0',

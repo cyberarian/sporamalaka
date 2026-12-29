@@ -59,7 +59,7 @@ export const PlateVisual: React.FC<ProceduralPlateArtworkProps> = ({
   const dateStamp = formatPlatePublishDate(plate, locale, true);
   const noScanShort = locale === 'id' ? 'TANPA PINDAIAN' : 'NO SCAN';
   const noScanFull =
-    locale === 'id' ? 'REFERENSI KATALOG · BELUM ADA PINDAIAN' : 'CATALOG REFERENCE · NO DIGITIZED SCAN';
+    locale === 'id' ? 'REFERENSI KATALOG · BELUM ADA PINDAIAN DIGITAL' : 'CATALOG REFERENCE · NO DIGITIZED SCAN';
 
   return (
     <div

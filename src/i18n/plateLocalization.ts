@@ -97,7 +97,7 @@ export const PLATE_LOCALE_OVERRIDES: Record<string, PlateLocaleOverride> = {
     titleEn: 'Madilog — Materialisme, Dialektika, Logika (1943)',
     titleId: 'Madilog — Materialisme, Dialektika, Logika (1943)',
     descriptionId:
-      'Karya filsafat utama Tan Malaka yang ditulis selama 720 jam di Rawajati, Jakarta (1942–1943) dengan nama samaran Iljas Hussein untuk mengkritik cara pikir mistis dan memperkenalkan penalaran materialis-dialektis.',
+      'Karya filsafat utama Tan Malaka, ditulis selama 720 jam di Rawajati, Jakarta (1942–1943) dengan nama samaran Iljas Hussein. Buku ini mengkritik cara pikir mistis dan memperkenalkan penalaran materialis serta dialektis.',
   },
   'tm-gerpolek-cover': {
     titleEn: 'Gerpolek — Gerilya, Politik, Ekonomi (1948)',

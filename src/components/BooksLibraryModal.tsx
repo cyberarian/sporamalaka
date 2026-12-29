@@ -40,7 +40,7 @@ const COVER_KIND_LABEL: Record<BookCoverKind, { en: string; id: string; cls: str
   },
   'editorial-plate': {
     en: 'Binding Plate',
-    id: 'Pelat Sampul',
+    id: 'Pelat Penjilidan',
     cls: 'border-white/20 bg-white/[0.05] text-[#d4d1c8]',
   },
   uploaded: {

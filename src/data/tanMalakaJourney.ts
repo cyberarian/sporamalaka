@@ -43,7 +43,7 @@ export const REGION_VIEWS = {
     center: [66, 28] as [number, number],
     scale: 290,
     labelEn: 'World Exile',
-    labelId: 'Pengasingan Dunia',
+    labelId: 'Rute Pengasingan',
   },
   asia: {
     center: [108, 12] as [number, number],
@@ -178,11 +178,11 @@ export const TAN_MALAKA_JOURNEY: JourneyStop[] = [
     clusterId: 'naar-de-republiek',
     cityTokens: ['berlin', 'weimar', 'tribune'],
     titleEn: 'Weimar Transit to Moscow',
-    titleId: 'Transit Weimar Menuju Moskow',
+    titleId: 'Persinggahan di Berlin dalam Perjalanan ke Moskow',
     summaryEn:
       'Passed through post-war Berlin after banishment from the Indies and an unsuccessful Dutch parliamentary campaign, coordinating with European anti-colonial contacts.',
     summaryId:
-      'Singgah di Berlin seusai pembuangan dari Hindia Belanda dan kampanye parlemen di Belanda untuk menjalin kontak antikolonial Eropa.',
+      'Singgah di Berlin setelah diusir dari Hindia Belanda dan gagal dalam pemilihan parlemen di Belanda, sambil menjalin kontak dengan gerakan antikolonial Eropa.',
   },
   {
     id: 'moscow-1922',
@@ -320,7 +320,7 @@ export const TAN_MALAKA_JOURNEY: JourneyStop[] = [
     clusterId: 'exile-alias-network',
     cityTokens: ['shanghai', 'cheung'],
     titleEn: 'International Settlement Underground',
-    titleId: 'Bawah Tanah Permukiman Internasional',
+    titleId: 'Gerakan Bawah Tanah di Permukiman Internasional',
     summaryEn:
       'Lived in Shanghai amid Japanese bombardment and international intrigue, attempting to re-link Asian anti-imperialist networks under pseudonyms.',
     summaryId:

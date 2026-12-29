@@ -78,7 +78,7 @@ export const EVIDENCE_STRENGTH_META: Record<
 export const DOSSIER_INTRO = {
   kicker: {
     en: 'LONG-FORM ARCHIVAL DOSSIER',
-    id: 'DOSIR NARASI PANJANG ARSIP',
+    id: 'DOSIER ARSIP PANJANG',
   },
   title: {
     en: 'Dossier — The Gap Years',
@@ -128,14 +128,14 @@ export const GAP_YEARS_CHAPTERS: GapYearChapter[] = [
       {
         text: {
           en: 'Reaching Amoy (Xiamen) in late 1927, Tan Malaka sought temporary refuge in the quiet coastal village of Sionching while recovering his health and assessing the wreckage of the 1926–1927 PKI uprisings in Java and Sumatra. Having already opposed the premature revolt and co-founded the independent Partai Republik Indonesia (PARI) in Bangkok in June 1927, he shifted from open agitation to tightly compartmentalized correspondence.',
-          id: 'Setibanya di Amoy (Xiamen) pada akhir 1927, Tan Malaka berlindung sementara di desa pesisir Sionching sembari memulihkan kesehatan dan menilai kehancuran pemberontakan PKI 1926–1927 di Jawa dan Sumatra. Setelah sebelumnya menolak pemberontakan yang dinilainya prematur dan ikut mendirikan Partai Republik Indonesia (PARI) di Bangkok pada Juni 1927, ia beralih dari agitasi terbuka menuju korespondensi bawah tanah yang terkompartemen.',
+          id: 'Setibanya di Amoy (Xiamen) pada akhir 1927, Tan Malaka mencari perlindungan sementara di desa pesisir Sionching sambil memulihkan kesehatan dan menilai dampak kehancuran pemberontakan PKI 1926–1927 di Jawa dan Sumatra. Setelah menolak pemberontakan yang dianggap prematur dan ikut mendirikan Partai Republik Indonesia (PARI) di Bangkok pada Juni 1927, ia beralih dari agitasi terbuka ke korespondensi rahasia yang diatur secara ketat.',
         },
         citations: [1, 2],
       },
       {
         text: {
           en: 'By 1930–1931 he moved northward into the cosmopolitan maze of Shanghai. There, adopting the Filipino persona “Ossario” and finding modest cover linked to English-language writing and journalism (including association with Bankers Weekly), he operated at the margins of both the International Settlement and rival Comintern circles. Tan Malaka intentionally left dates and comrades’ real names blurred in his later memoir so surviving couriers would not be exposed.',
-          id: 'Menjelang 1930–1931 ia bergerak ke utara menuju labirin kosmopolitan Shanghai. Di sana, memakai identitas Filipina “Ossario” dan samaran pekerjaan menulis berbahasa Inggris (termasuk keterkaitan dengan Bankers Weekly), ia bergerak di pinggiran Permukiman Internasional maupun lingkaran Komintern yang bersaing. Dalam memoarnya kelak, Tan Malaka sengaja mengaburkan tanggal dan nama asli kawan-kawannya agar kurir yang masih hidup tidak terbongkar.',
+          id: 'Pada 1930–1931 ia bergerak ke utara menuju Shanghai yang kosmopolitan dan rumit. Di sana, ia menggunakan identitas Filipina “Ossario” dan mendapat perlindungan melalui pekerjaan menulis serta jurnalistik berbahasa Inggris (termasuk hubungan dengan Bankers Weekly). Ia beraktivitas di pinggiran Permukiman Internasional maupun lingkaran Komintern yang saling bersaing. Dalam memoarnya yang ditulis kemudian, Tan Malaka sengaja mengaburkan tanggal dan nama asli kawan-kawannya agar para kurir yang masih hidup tidak terungkap.',
         },
         citations: [1, 4],
       },
@@ -176,11 +176,11 @@ export const GAP_YEARS_CHAPTERS: GapYearChapter[] = [
     },
     subtitle: {
       en: 'How a wanted revolutionary vanished into ordinary classroom teaching before the fall of Singapore.',
-      id: 'Bagaimana seorang buronan revolusioner menghilang menjadi guru sekolah biasa menjelang jatuhnya Singapura.',
+      id: 'Bagaimana seorang revolusioner buronan menyamar sebagai guru sekolah biasa sebelum Singapura jatuh.',
     },
     lead: {
       en: 'Between 1934 and 1942 lies the widest chronological crater in the SPORA MALAKA archive — eight missing years culminating in the Pacific War. During much of this stretch, colonial intelligence offices in Batavia and Singapore were uncertain whether Tan Malaka was even still alive.',
-      id: 'Di antara 1934 dan 1942 terbentang kawah kronologis terlebar di arsip SPORA MALAKA — delapan tahun yang hilang hingga pecahnya Perang Pasifik. Pada sebagian besar masa ini, kantor intelijen kolonial di Batavia dan Singapura bahkan tidak yakin apakah Tan Malaka masih hidup.',
+      id: 'Rentang 1934 hingga 1942 merupakan kekosongan kronologis terpanjang dalam arsip SPORA MALAKA—delapan tahun yang berakhir dengan pecahnya Perang Pasifik. Selama sebagian besar periode ini, kantor intelijen kolonial di Batavia dan Singapura bahkan tidak yakin apakah Tan Malaka masih hidup.',
     },
     paragraphs: [
       {
@@ -200,7 +200,7 @@ export const GAP_YEARS_CHAPTERS: GapYearChapter[] = [
       {
         text: {
           en: 'For nearly five years (1937–1942) he hid in plain sight — grading lessons, tracking war news, and staying aloof from public rallies. Only when Japanese bombing intensified and Singapore collapsed in February 1942 did his cover break. Evacuating northward with students and acquaintances to Penang, he crossed the Strait of Malacca to Sumatra and traveled down to Jakarta by mid-1942, ending two full decades in exile.',
-          id: 'Selama hampir lima tahun (1937–1942) ia bersembunyi di tempat terbuka — memeriksa pelajaran, memantau berita perang, dan menjauh dari rapat umum. Barulah ketika pemboman Jepang menghebat dan Singapura jatuh pada Februari 1942, penyamarannya berakhir. Mengungsi ke utara bersama beberapa murid dan kenalan menuju Penang, ia menyeberangi Selat Malaka ke Sumatra dan tiba di Jakarta pada pertengahan 1942 — mengakhiri genap dua dekade pengasingan.',
+          id: 'Selama hampir lima tahun (1937–1942), ia menyamar di tengah masyarakat—memeriksa tugas murid, mengikuti berita perang, dan menghindari rapat umum. Penyamaran itu berakhir ketika pemboman Jepang semakin intensif dan Singapura jatuh pada Februari 1942. Ia mengungsi ke utara bersama sejumlah murid dan kenalan menuju Penang, lalu menyeberangi Selat Malaka ke Sumatra dan tiba di Jakarta pada pertengahan 1942, mengakhiri dua dekade pengasingan.',
         },
         citations: [1, 2, 8],
       },
@@ -214,7 +214,7 @@ export const GAP_YEARS_CHAPTERS: GapYearChapter[] = [
     ],
     evidenceAssessment: {
       en: 'Strong documentary bookends (1932–1933 Hong Kong arrest; 1942 Singapore fall), but the inner years (1934 & 1938–1941) depend chiefly on retrospective memoir, private letters, and the silence of colonial police who lost his trail.',
-      id: 'Bukti dokumen sangat kuat di kedua ujungnya (penangkapan Hong Kong 1932–1933; jatuhnya Singapura 1942), namun tahun-tahun tengahnya (1934 & 1938–1941) terutama bertumpu pada memoar retrospektif, surat pribadi, dan sunyi arsip polisi kolonial yang kehilangan jejaknya.',
+      id: 'Dokumentasi sangat kuat pada kedua ujung periode ini (penangkapan di Hong Kong pada 1932–1933 dan jatuhnya Singapura pada 1942). Namun, bukti untuk tahun-tahun di antaranya (1934 dan 1938–1941) terutama bersumber dari memoar retrospektif dan surat pribadi; arsip polisi kolonial tidak lagi melacak keberadaannya.',
     },
     keyCitationIds: [1, 2, 5, 6, 8],
   },
@@ -237,11 +237,11 @@ export const GAP_YEARS_CHAPTERS: GapYearChapter[] = [
     },
     title: {
       en: 'Beneath the Kempeitai’s Gaze: The Bayah Year',
-      id: 'Di Bawah Awasi Kempeitai: Tahun Bayah',
+      id: 'Di Bawah Pengawasan Kempeitai: Tahun-Tahun di Bayah',
     },
     subtitle: {
       en: 'Working as a clerk among romusha forced laborers between writing Madilog and the 1945 Proclamation.',
-      id: 'Bekerja sebagai kerani di antara buruh paksa romusha di sela penulisan Madilog dan Proklamasi 1945.',
+      id: 'Bekerja sebagai kerani di tengah buruh paksa romusha, di antara penulisan Madilog dan Proklamasi 1945.',
     },
     lead: {
       en: 'In 1943, Tan Malaka finished his philosophical masterwork Madilog in Rawadjati (Jakarta). In 1944, the archive drops to zero plates again — because he deliberately buried himself inside one of the harshest wartime labor sites on Java: the Bayah coal mines.',
@@ -258,14 +258,14 @@ export const GAP_YEARS_CHAPTERS: GapYearChapter[] = [
       {
         text: {
           en: 'That deliberate immersion deeply shaped his 1945–1949 politics. While Japanese military police (Kempeitai) tightly censored public life in Batavia and suppressed anti-colonial dissent, Bayah offered both physical obscurity and direct contact with rural workers and youth organizers. By late 1944 and into mid-1945, he leveraged those local networks to move back toward Jakarta just as the Japanese empire entered collapse.',
-          id: 'Penyelaman yang disengaja itu membentuk secara mendalam politiknya pada 1945–1949. Ketika polisi militer Jepang (Kempeitai) menyensor ketat kehidupan publik di Batavia dan membungkam perlawanan anti-kolonial, Bayah menawarkan sekaligus penyamaran fisik dan kontak langsung dengan buruh pedesaan serta penggerak pemuda. Menjelang akhir 1944 hingga pertengahan 1945, ia memanfaatkan jejaring lokal itu untuk bergerak kembali ke Jakarta tepat ketika kekaisaran Jepang mendekati keruntuhan.',
+          id: 'Keputusan untuk membaur di tengah para pekerja itu sangat memengaruhi politiknya pada 1945–1949. Ketika polisi militer Jepang (Kempeitai) menyensor ketat kehidupan publik di Batavia dan menindas perlawanan antikolonial, Bayah memberinya tempat untuk menyamarkan diri sekaligus menjalin kontak langsung dengan buruh pedesaan dan penggerak pemuda. Sejak akhir 1944 hingga pertengahan 1945, ia memanfaatkan jejaring lokal tersebut untuk bergerak kembali ke Jakarta saat Kekaisaran Jepang mendekati keruntuhan.',
         },
         citations: [1, 2, 4],
       },
       {
         text: {
           en: 'No known wartime photograph names or depicts “Iljas Hussein” at Bayah in 1944, and surviving Japanese administrative records rarely penetrated aliases deliberately constructed to avoid detection. Consequently, historians rely almost entirely on Tan Malaka’s detailed Bayah chapters in From Jail to Jail, paired with postwar interviews and local Banten oral histories collected by Harry Poeze and Indonesian scholars.',
-          id: 'Tidak ada foto masa perang yang diketahui menampilkan atau menamai “Iljas Hussein” di Bayah pada 1944, dan arsip administrasi Jepang yang tersisa jarang menembus penyamaran yang dirancang agar tak terlacak. Akibatnya, para sejarawan hampir sepenuhnya bersandar pada bab-bab Bayah karya Tan Malaka dalam Dari Penjara ke Penjara, dipadukan dengan wawancara pasca-perang serta sejarah lisan Banten yang dihimpun Harry Poeze dan peneliti Indonesia.',
+          id: 'Tidak ada foto masa perang yang diketahui menampilkan atau menyebut “Iljas Hussein” di Bayah pada 1944. Arsip administrasi Jepang yang tersisa pun jarang mengungkap identitas samaran yang sengaja dibuat agar ia tidak terlacak. Karena itu, para sejarawan hampir sepenuhnya mengandalkan bab-bab tentang Bayah dalam Dari Penjara ke Penjara karya Tan Malaka, serta wawancara pascaperang dan sejarah lisan Banten yang dihimpun Harry Poeze dan para peneliti Indonesia.',
         },
         citations: [1, 2],
       },
@@ -325,7 +325,7 @@ export const GAP_YEARS_CHAPTERS: GapYearChapter[] = [
       {
         text: {
           en: 'That explains why your 3D timeline shifts suddenly from dense revolutionary plates (1945–1949) into an abrupt void (1951–2007) before flickering back in contemporary commemoration (2008, 2022). In an archival database, absence itself is primary evidence: it records whose print culture was preserved and whose legacy was intentionally pushed out of public sight.',
-          id: 'Itulah sebabnya lini masa 3D ini berubah mendadak dari pelat revolusi yang padat (1945–1949) menjadi kehampaan tajam (1951–2007) sebelum kembali berkedip pada peringatan kontemporer (2008, 2022). Dalam basis data arsip, ketiadaan itu sendiri adalah bukti primer: ia merekam budaya cetak siapa yang dilestarikan dan warisan siapa yang sengaja disingkirkan dari pandangan publik.',
+          id: 'Itulah sebabnya linimasa 3D ini berubah mendadak dari deretan karya arsip yang padat pada masa revolusi (1945–1949) menjadi kekosongan panjang (1951–2007), sebelum kembali menampilkan peringatan kontemporer (2008 dan 2022). Dalam basis data arsip, ketiadaan itu sendiri merupakan bukti primer: ia merekam budaya cetak siapa yang dilestarikan dan warisan siapa yang sengaja disingkirkan dari ruang publik.',
         },
         citations: [3, 4, 7, 8],
       },

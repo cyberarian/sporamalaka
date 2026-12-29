@@ -489,7 +489,7 @@ export const GapYearsModal: React.FC<GapYearsModalProps> = ({
                             className="inline-flex items-center gap-1 font-mono text-[11px] text-[#f87171] hover:text-white underline underline-offset-2 transition-colors"
                           >
                             <span>
-                              {locale === 'id' ? 'Buka arsip' : 'Open repository'}
+                              {locale === 'id' ? 'Buka repositori' : 'Open repository'}
                             </span>
                             <ExternalLink className="w-3 h-3" aria-hidden="true" />
                           </a>
